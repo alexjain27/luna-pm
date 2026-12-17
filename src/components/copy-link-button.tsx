@@ -16,7 +16,7 @@ export function CopyLinkButton({ path }: { path: string }) {
     <button
       onClick={handleCopy}
       title="Copy client portal link"
-      className="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-white px-2 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-50 transition-colors"
+      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted transition-colors"
     >
       {copied ? (
         <svg className="w-3.5 h-3.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">

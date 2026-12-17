@@ -75,21 +75,21 @@ export default async function TaskDetailPage({
   ];
 
   return (
-    <main className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {/* Header */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <section>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1 text-xs text-zinc-500">
+            <div className="flex items-center gap-1 text-xs text-muted-foreground">
               {breadcrumbs.map((bc, i) => (
                 <span key={bc.href} className="flex items-center gap-1">
-                  {i > 0 && <span className="text-zinc-300">/</span>}
+                  {i > 0 && <span className="text-muted-foreground/50">/</span>}
                   <Link href={bc.href} className="hover:underline">{bc.label}</Link>
                 </span>
               ))}
               {task.parentTask && (
                 <>
-                  <span className="text-zinc-300">/</span>
+                  <span className="text-muted-foreground/50">/</span>
                   <Link href={`/tasks/${task.parentTask.id}`} className="hover:underline">
                     {task.parentTask.name}
                   </Link>
@@ -102,7 +102,7 @@ export default async function TaskDetailPage({
               {task.priority !== "NORMAL" && (
                 <span className={`text-xs font-semibold ${
                   task.priority === "URGENT" ? "text-red-600" :
-                  task.priority === "HIGH" ? "text-orange-500" : "text-gray-400"
+                  task.priority === "HIGH" ? "text-orange-500" : "text-muted-foreground/70"
                 }`}>
                   {formatLabel(task.priority)}
                 </span>
@@ -111,7 +111,7 @@ export default async function TaskDetailPage({
           </div>
           <Link
             href={task.project ? `/projects/${task.project.id}` : `/workspaces/${task.workspace.id}`}
-            className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700"
+            className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary"
           >
             Back
           </Link>
@@ -122,15 +122,15 @@ export default async function TaskDetailPage({
         {/* Main content */}
         <div className="flex flex-col gap-6">
           {/* Description */}
-          <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-2">Description</h3>
+          <section className="rounded-lg border border-border bg-white p-6 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-2">Description</h3>
             <EditDescription taskId={task.id} initialValue={task.description} actorId={adminUser?.id} />
           </section>
 
           {/* Subtasks — only shown on top-level tasks */}
           {!task.parentTaskId && (
-            <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-              <h3 className="text-sm font-semibold text-zinc-900 mb-3">
+            <section className="rounded-lg border border-border bg-white p-6 shadow-sm">
+              <h3 className="text-sm font-semibold text-foreground mb-3">
                 Subtasks {task.subtasks.length > 0 && `(${task.subtasks.length})`}
               </h3>
               {task.subtasks.length > 0 && (
@@ -139,13 +139,13 @@ export default async function TaskDetailPage({
                     <Link
                       key={sub.id}
                       href={`/tasks/${sub.id}`}
-                      className="flex items-center justify-between rounded-lg border border-zinc-200 px-4 py-3 hover:bg-zinc-50 transition-colors"
+                      className="flex items-center justify-between rounded-lg border border-border px-4 py-3 hover:bg-muted transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <StatusBadge name={sub.status.name} color={sub.status.color} />
-                        <span className="text-sm font-medium text-zinc-900">{sub.name}</span>
+                        <span className="text-sm font-medium text-foreground">{sub.name}</span>
                       </div>
-                      <span className="text-xs text-zinc-500">{sub.owner?.name ?? "Unassigned"}</span>
+                      <span className="text-xs text-muted-foreground">{sub.owner?.name ?? "Unassigned"}</span>
                     </Link>
                   ))}
                 </div>
@@ -157,14 +157,14 @@ export default async function TaskDetailPage({
           )}
 
           {/* Comments */}
-          <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-3">
+          <section className="rounded-lg border border-border bg-white p-6 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-3">
               Comments ({task.comments.length})
             </h3>
             {adminUser ? (
               <CommentList comments={task.comments} taskId={task.id} authorId={adminUser.id} />
             ) : (
-              <p className="text-sm text-zinc-400 italic">No admin user found.</p>
+              <p className="text-sm text-muted-foreground/70 italic">No admin user found.</p>
             )}
           </section>
         </div>
@@ -172,8 +172,8 @@ export default async function TaskDetailPage({
         {/* Sidebar */}
         <div className="flex flex-col gap-4">
           {/* Details */}
-          <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-3">Details</h3>
+          <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-3">Details</h3>
             <EditTaskMeta
               taskId={task.id}
               actorId={adminUser?.id}
@@ -189,8 +189,8 @@ export default async function TaskDetailPage({
             {task.lists.length > 0 && (
               <dl className="flex flex-col gap-2 text-sm mt-3">
                 <div className="flex justify-between">
-                  <dt className="text-zinc-500">Lists</dt>
-                  <dd className="text-zinc-900 text-right">
+                  <dt className="text-muted-foreground">Lists</dt>
+                  <dd className="text-foreground text-right">
                     {task.lists.map((l) => l.list.name).join(", ")}
                   </dd>
                 </div>
@@ -199,8 +199,8 @@ export default async function TaskDetailPage({
           </div>
 
           {/* Files */}
-          <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-3">Attachments</h3>
+          <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-3">Attachments</h3>
             {adminUser && (
               <TaskFileUpload
                 taskId={task.id}
@@ -213,11 +213,11 @@ export default async function TaskDetailPage({
 
           {/* Approval */}
           {task.approval && (
-            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-              <h3 className="text-sm font-semibold text-zinc-900 mb-3">Approval</h3>
+            <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+              <h3 className="text-sm font-semibold text-foreground mb-3">Approval</h3>
               <div className="flex flex-col gap-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-zinc-500">Status</span>
+                  <span className="text-muted-foreground">Status</span>
                   <span className={`font-semibold ${
                     task.approval.status === "APPROVED" ? "text-emerald-600" :
                     task.approval.status === "REJECTED" ? "text-red-600" :
@@ -228,18 +228,18 @@ export default async function TaskDetailPage({
                 </div>
                 {task.approval.decidedBy && (
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Decided by</span>
-                    <span className="text-zinc-900">{task.approval.decidedBy.name}</span>
+                    <span className="text-muted-foreground">Decided by</span>
+                    <span className="text-foreground">{task.approval.decidedBy.name}</span>
                   </div>
                 )}
                 {task.approval.decidedAt && (
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Decided at</span>
-                    <span className="text-zinc-900">{formatDate(task.approval.decidedAt)}</span>
+                    <span className="text-muted-foreground">Decided at</span>
+                    <span className="text-foreground">{formatDate(task.approval.decidedAt)}</span>
                   </div>
                 )}
                 {task.approval.note && (
-                  <p className="mt-1 text-xs text-zinc-600">{task.approval.note}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{task.approval.note}</p>
                 )}
               </div>
             </div>
@@ -249,6 +249,6 @@ export default async function TaskDetailPage({
           <TaskActivityLog entries={activityLogs} />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

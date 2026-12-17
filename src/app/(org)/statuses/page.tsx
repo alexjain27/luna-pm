@@ -12,53 +12,53 @@ export default async function StatusesPage() {
   });
 
   return (
-    <main className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-zinc-900">Statuses</h2>
-          <p className="text-sm text-zinc-500">
+          <h1 className="text-2xl font-semibold text-foreground">Statuses</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Configure task statuses for every project.
           </p>
         </div>
       </div>
       {statuses.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed border-zinc-200 p-6 text-sm text-zinc-500">
+        <p className="rounded-lg border border-dashed border-border bg-white p-6 text-sm text-muted-foreground">
           No statuses yet. Add your first task status to get started.
         </p>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-xl border border-zinc-200">
+        <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+            <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th className="px-4 py-3 font-semibold">Color</th>
-                <th className="px-4 py-3 font-semibold">Name</th>
-                <th className="px-4 py-3 font-semibold">Order</th>
-                <th className="px-4 py-3 font-semibold">State</th>
-                <th className="px-4 py-3 font-semibold">Tasks</th>
+                <th className="px-4 py-3 font-medium">Color</th>
+                <th className="px-4 py-3 font-medium">Name</th>
+                <th className="px-4 py-3 font-medium">Order</th>
+                <th className="px-4 py-3 font-medium">State</th>
+                <th className="px-4 py-3 font-medium">Tasks</th>
               </tr>
             </thead>
             <tbody>
               {statuses.map((status) => (
-                <tr key={status.id} className="border-t border-zinc-200">
+                <tr key={status.id} className="border-t border-border transition-colors hover:bg-muted">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <span
                         className="h-3 w-3 rounded-full"
                         style={{ backgroundColor: status.color }}
                       />
-                      <span className="text-xs text-zinc-500">
+                      <span className="text-xs text-muted-foreground">
                         {status.color}
                       </span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-medium text-zinc-900">
+                  <td className="px-4 py-3 font-medium text-foreground">
                     {status.name}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">{status.order}</td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">{status.order}</td>
+                  <td className="px-4 py-3 text-muted-foreground">
                     {formatLabel(status.state)}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     {status._count.tasks}
                   </td>
                 </tr>
@@ -67,6 +67,6 @@ export default async function StatusesPage() {
           </table>
         </div>
       )}
-    </main>
+    </div>
   );
 }

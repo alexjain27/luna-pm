@@ -24,16 +24,16 @@ export function TaskActivityLog({ entries }: { entries: LogEntry[] }) {
   if (entries.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-      <h3 className="text-sm font-semibold text-zinc-900 mb-3">Activity</h3>
+    <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+      <h3 className="text-sm font-semibold text-foreground mb-3">Activity</h3>
       <ol className="flex flex-col gap-3">
         {entries.map((e) => (
-          <li key={e.id} className="text-xs text-zinc-600">
-            <span className="font-medium text-zinc-800">
+          <li key={e.id} className="text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">
               {e.actor.name ?? e.actor.email}
             </span>{" "}
             {buildSentence(e.field, e.oldValue, e.newValue)}
-            <span className="block text-zinc-400 mt-0.5">{formatDateTime(e.createdAt)}</span>
+            <span className="block text-muted-foreground/70 mt-0.5">{formatDateTime(e.createdAt)}</span>
           </li>
         ))}
       </ol>

@@ -16,48 +16,48 @@ export default async function ListsPage() {
   });
 
   return (
-    <main className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-zinc-900">Lists</h2>
-          <p className="text-sm text-zinc-500">
+          <h1 className="text-2xl font-semibold text-foreground">Lists</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Organize tasks inside each project.
           </p>
         </div>
       </div>
       {lists.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed border-zinc-200 p-6 text-sm text-zinc-500">
+        <p className="rounded-lg border border-dashed border-border bg-white p-6 text-sm text-muted-foreground">
           No lists yet. Add lists inside a project to organize tasks.
         </p>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-xl border border-zinc-200">
+        <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+            <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th className="px-4 py-3 font-semibold">List</th>
-                <th className="px-4 py-3 font-semibold">Project</th>
-                <th className="px-4 py-3 font-semibold">Workspace</th>
-                <th className="px-4 py-3 font-semibold">Tasks</th>
+                <th className="px-4 py-3 font-medium">List</th>
+                <th className="px-4 py-3 font-medium">Project</th>
+                <th className="px-4 py-3 font-medium">Workspace</th>
+                <th className="px-4 py-3 font-medium">Tasks</th>
               </tr>
             </thead>
             <tbody>
               {lists.map((list) => (
-                <tr key={list.id} className="border-t border-zinc-200">
-                  <td className="px-4 py-3 font-medium text-zinc-900">
+                <tr key={list.id} className="border-t border-border transition-colors hover:bg-muted">
+                  <td className="px-4 py-3 font-medium text-foreground">
                     {list.name}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     <Link
                       href={`/projects/${list.project.id}`}
-                      className="text-zinc-600 hover:underline"
+                      className="text-muted-foreground hover:underline"
                     >
                       {list.project.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     {list.project.workspace.name}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     {list._count.tasks}
                   </td>
                 </tr>
@@ -66,6 +66,6 @@ export default async function ListsPage() {
           </table>
         </div>
       )}
-    </main>
+    </div>
   );
 }

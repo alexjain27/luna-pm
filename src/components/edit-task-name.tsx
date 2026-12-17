@@ -52,14 +52,14 @@ export function EditTaskName({
           }
         }}
         disabled={saving}
-        className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 text-2xl font-semibold text-zinc-900 focus:border-zinc-500 focus:outline-none disabled:opacity-50"
+        className="mt-1 w-full rounded-md border border-input bg-white px-2 py-1 text-2xl font-semibold text-foreground focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:opacity-50"
       />
     );
   }
 
   return (
     <h2
-      className="mt-1 text-2xl font-semibold text-zinc-900 cursor-pointer hover:text-zinc-600 transition-colors"
+      className="mt-1 text-2xl font-semibold text-foreground cursor-pointer hover:text-foreground transition-colors"
       title="Click to edit"
       onClick={() => setEditing(true)}
     >
