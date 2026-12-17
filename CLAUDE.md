@@ -22,7 +22,8 @@ Project management SaaS for service providers (e.g. interior designers) to manag
 ## Conventions
 
 - Use Tailwind utility classes, no component library
-- Minimal zinc-based color palette with accent colors for status badges
+- Use the theme tokens in `src/app/globals.css` (`text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, etc.), not raw zinc/gray classes; accent colors only for status badges
+- Follow the dashboard page (`src/app/(org)/page.tsx`) for layout: `text-2xl` h1 on the page background, content in `rounded-lg border bg-white shadow-sm` cards
 - Server-side data fetching in page components (async page functions)
 - Seed data in `prisma/seed.js` (plain JS, not TS)
 

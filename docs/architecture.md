@@ -205,7 +205,8 @@ npm run db:reset   # Drop, migrate, and reseed
 
 - **Tailwind CSS 4** — utility classes only. No custom CSS except in `globals.css` for resets and base styles.
 - **No component library.** Build all UI from scratch with Tailwind.
-- **Color palette:** zinc-based grays for structure, with small accent colors for status badges and interactive states. Keep the palette minimal.
+- **Color palette:** use the theme tokens defined in `src/app/globals.css` (navy `primary`, teal `ring`/accent, `foreground`, `muted-foreground`, `border`, `input`, `muted`, `secondary`), not raw zinc/gray/black classes. Small accent colors are fine for status badges. Keep the palette minimal.
+- **Page layout:** follow the dashboard (`src/app/(org)/page.tsx`): an `h1` (`text-2xl font-semibold`) with a muted subtitle on the page background, and content in `rounded-lg border border-border bg-white shadow-sm` cards.
 - **Status badges:** use the `<StatusBadge>` component in `src/components/status-badge.tsx`.
 - **Responsive design:** not a current requirement. Design for desktop viewport.
 
