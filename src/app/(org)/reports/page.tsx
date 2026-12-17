@@ -113,10 +113,10 @@ export default async function ReportsPage({
           </p>
         </div>
         <div className="flex gap-2">
-          <a href={`/api/reports/time?${query}`} className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700">
+          <a href={`/api/reports/time?${query}`} className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary">
             Export time CSV
           </a>
-          <a href={`/api/reports/time?${filtersToQuery(filters, { kind: "expenses" })}`} className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700">
+          <a href={`/api/reports/time?${filtersToQuery(filters, { kind: "expenses" })}`} className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary">
             Export expenses CSV
           </a>
         </div>
@@ -159,27 +159,27 @@ export default async function ReportsPage({
         </div>
 
         {group === "expenses" ? (
-          <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+          <div className="overflow-hidden rounded-lg border border-border bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+              <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
-                  <th className="px-4 py-2 font-semibold">Project</th>
-                  <th className="px-4 py-2 font-semibold">Category</th>
-                  <th className="px-4 py-2 text-right font-semibold">Billable</th>
-                  <th className="px-4 py-2 text-right font-semibold">Total</th>
+                  <th className="px-4 py-2 font-medium">Project</th>
+                  <th className="px-4 py-2 font-medium">Category</th>
+                  <th className="px-4 py-2 text-right font-medium">Billable</th>
+                  <th className="px-4 py-2 text-right font-medium">Total</th>
                 </tr>
               </thead>
               <tbody>
                 {expenseGroups.size === 0 && (
-                  <tr><td colSpan={4} className="px-4 py-6 text-zinc-500">No expenses in this range.</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-6 text-muted-foreground">No expenses in this range.</td></tr>
                 )}
                 {[...expenseGroups.values()].map((r) => (
-                  <tr key={`${r.project}-${r.category}`} className="border-t border-zinc-200">
+                  <tr key={`${r.project}-${r.category}`} className="border-t border-border transition-colors hover:bg-muted">
                     <td className="px-4 py-2">
-                      <div className="font-medium text-zinc-900">{r.project}</div>
-                      <div className="text-xs text-zinc-400">{r.client}</div>
+                      <div className="font-medium text-foreground">{r.project}</div>
+                      <div className="text-xs text-muted-foreground/70">{r.client}</div>
                     </td>
-                    <td className="px-4 py-2 text-zinc-600">{r.category}</td>
+                    <td className="px-4 py-2 text-muted-foreground">{r.category}</td>
                     <td className="px-4 py-2 text-right font-mono tabular-nums">{money(r.billable)}</td>
                     <td className="px-4 py-2 text-right font-mono tabular-nums">{money(r.amount)}</td>
                   </tr>
@@ -188,35 +188,35 @@ export default async function ReportsPage({
             </table>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+          <div className="overflow-hidden rounded-lg border border-border bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+              <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
-                  <th className="px-4 py-2 font-semibold">Name</th>
-                  <th className="px-4 py-2 text-right font-semibold">Hours</th>
-                  <th className="w-56 px-4 py-2 font-semibold">Billable hours</th>
-                  <th className="px-4 py-2 text-right font-semibold">Billable amount</th>
+                  <th className="px-4 py-2 font-medium">Name</th>
+                  <th className="px-4 py-2 text-right font-medium">Hours</th>
+                  <th className="w-56 px-4 py-2 font-medium">Billable hours</th>
+                  <th className="px-4 py-2 text-right font-medium">Billable amount</th>
                 </tr>
               </thead>
               <tbody>
                 {groupRows.length === 0 && (
-                  <tr><td colSpan={4} className="px-4 py-6 text-zinc-500">No time in this range.</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-6 text-muted-foreground">No time in this range.</td></tr>
                 )}
                 {groupRows.map((r) => {
                   const pct = r.minutes ? (r.billableMinutes / r.minutes) * 100 : 0;
                   return (
-                    <tr key={`${r.label}-${r.sub ?? ""}`} className="border-t border-zinc-200">
+                    <tr key={`${r.label}-${r.sub ?? ""}`} className="border-t border-border transition-colors hover:bg-muted">
                       <td className="px-4 py-2">
-                        <div className="font-medium text-zinc-900">{r.label}</div>
-                        {r.sub && <div className="text-xs text-zinc-400">{r.sub}</div>}
+                        <div className="font-medium text-foreground">{r.label}</div>
+                        {r.sub && <div className="text-xs text-muted-foreground/70">{r.sub}</div>}
                       </td>
                       <td className="px-4 py-2 text-right font-mono tabular-nums">{formatHours(r.minutes)}</td>
                       <td className="px-4 py-2">
                         <div className="flex items-center gap-2">
-                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100">
+                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
                             <div className="h-full rounded-full bg-emerald-500" style={{ width: `${pct}%` }} />
                           </div>
-                          <span className="w-12 text-right font-mono text-xs tabular-nums text-zinc-600">
+                          <span className="w-12 text-right font-mono text-xs tabular-nums text-muted-foreground">
                             {formatHours(r.billableMinutes)}
                           </span>
                         </div>
@@ -232,34 +232,34 @@ export default async function ReportsPage({
       </div>
 
       {group !== "expenses" && (
-        <details className="rounded-xl border border-zinc-200 bg-white">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-zinc-900">
+        <details className="rounded-lg border border-border bg-white">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-foreground">
             Detailed entries ({entries.length})
           </summary>
           <table className="w-full text-left text-sm">
-            <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+            <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th className="px-4 py-2 font-semibold">Date</th>
-                <th className="px-4 py-2 font-semibold">Project / Task</th>
-                <th className="px-4 py-2 font-semibold">Notes</th>
-                <th className="px-4 py-2 font-semibold">Person</th>
-                <th className="px-4 py-2 text-right font-semibold">Hours</th>
-                <th className="px-4 py-2 text-right font-semibold">Amount</th>
+                <th className="px-4 py-2 font-medium">Date</th>
+                <th className="px-4 py-2 font-medium">Project / Task</th>
+                <th className="px-4 py-2 font-medium">Notes</th>
+                <th className="px-4 py-2 font-medium">Person</th>
+                <th className="px-4 py-2 text-right font-medium">Hours</th>
+                <th className="px-4 py-2 text-right font-medium">Amount</th>
               </tr>
             </thead>
             <tbody>
               {entries.map((e) => (
-                <tr key={e.id} className="border-t border-zinc-200">
-                  <td className="whitespace-nowrap px-4 py-2 text-zinc-600">{formatDay(e.date)}</td>
+                <tr key={e.id} className="border-t border-border transition-colors hover:bg-muted">
+                  <td className="whitespace-nowrap px-4 py-2 text-muted-foreground">{formatDay(e.date)}</td>
                   <td className="px-4 py-2">
-                    <div className="font-medium text-zinc-900">{e.project.name}</div>
-                    <div className="text-xs text-zinc-500">{e.task?.name ?? "General"}</div>
+                    <div className="font-medium text-foreground">{e.project.name}</div>
+                    <div className="text-xs text-muted-foreground">{e.task?.name ?? "General"}</div>
                   </td>
-                  <td className="px-4 py-2 text-zinc-600">{e.notes}</td>
-                  <td className="px-4 py-2 text-zinc-600">{e.user.name ?? e.user.email}</td>
+                  <td className="px-4 py-2 text-muted-foreground">{e.notes}</td>
+                  <td className="px-4 py-2 text-muted-foreground">{e.user.name ?? e.user.email}</td>
                   <td className="px-4 py-2 text-right font-mono tabular-nums">{formatHours(e.minutes)}</td>
                   <td className="px-4 py-2 text-right font-mono tabular-nums">
-                    {e.billable ? money(e.amountCents) : <span className="text-zinc-400">—</span>}
+                    {e.billable ? money(e.amountCents) : <span className="text-muted-foreground/70">—</span>}
                     {e.invoice && (
                       <Link href={`/invoices/${e.invoice.id}`} className="ml-2 text-xs text-blue-700 hover:underline">
                         {e.invoice.number}

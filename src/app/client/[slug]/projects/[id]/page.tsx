@@ -81,38 +81,38 @@ export default async function ClientProjectPage({
   const totalMinutes = timeEntries.reduce((sum, e) => sum + e.minutes, 0);
 
   return (
-    <main className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {/* Header */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center gap-1 text-xs text-zinc-500 mb-1">
+      <section>
+        <div className="flex items-center gap-1 text-xs text-muted-foreground mb-1">
           <Link href={`/client/${slug}`} className="hover:underline">Overview</Link>
-          <span className="text-zinc-300">/</span>
+          <span className="text-muted-foreground/50">/</span>
           <span>Project</span>
         </div>
-        <h2 className="text-2xl font-semibold text-zinc-900">{project.name}</h2>
+        <h2 className="text-2xl font-semibold text-foreground">{project.name}</h2>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
             project.status === "ACTIVE" ? "bg-emerald-50 text-emerald-700" :
             project.status === "PENDING" ? "bg-amber-50 text-amber-700" :
             project.status === "INTAKE" ? "bg-blue-50 text-blue-700" :
-            "bg-zinc-100 text-zinc-600"
+            "bg-secondary text-muted-foreground"
           }`}>
             {formatLabel(project.status)}
           </span>
           {project.startDate && (
-            <span className="text-sm text-zinc-500">
+            <span className="text-sm text-muted-foreground">
               {formatDate(project.startDate)} — {formatDate(project.endDate)}
             </span>
           )}
         </div>
         {project.description && (
-          <p className="mt-2 text-sm text-zinc-600">{project.description}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{project.description}</p>
         )}
         {project.customFieldValues.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-3 text-sm">
             {project.customFieldValues.map((cfv) => (
-              <span key={cfv.id} className="text-zinc-500">
-                <span className="font-medium text-zinc-700">{cfv.customField.name}:</span> {cfv.value}
+              <span key={cfv.id} className="text-muted-foreground">
+                <span className="font-medium text-foreground/80">{cfv.customField.name}:</span> {cfv.value}
               </span>
             ))}
           </div>
@@ -123,26 +123,26 @@ export default async function ClientProjectPage({
       <div className="flex flex-col gap-4">
         <ExpandableSection title="Direct Tasks" count={directTasks.length} defaultOpen>
           {directTasks.length > 0 && (
-            <div className="overflow-hidden rounded-lg border border-zinc-200">
+            <div className="overflow-hidden rounded-lg border border-border">
               <table className="w-full text-left text-sm">
-                <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+                <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                   <tr>
-                    <th className="px-3 py-2 font-semibold">Task</th>
-                    <th className="px-3 py-2 font-semibold">Status</th>
-                    <th className="px-3 py-2 font-semibold">Due</th>
-                    <th className="px-3 py-2 font-semibold">Approval</th>
+                    <th className="px-3 py-2 font-medium">Task</th>
+                    <th className="px-3 py-2 font-medium">Status</th>
+                    <th className="px-3 py-2 font-medium">Due</th>
+                    <th className="px-3 py-2 font-medium">Approval</th>
                   </tr>
                 </thead>
                 <tbody>
                   {directTasks.map((task) => (
-                    <tr key={task.id} className="border-t border-zinc-200">
+                    <tr key={task.id} className="border-t border-border transition-colors hover:bg-muted">
                       <td className="px-3 py-2">
-                        <Link href={`/client/${slug}/tasks/${task.id}`} className="font-medium text-zinc-900 hover:underline">
+                        <Link href={`/client/${slug}/tasks/${task.id}`} className="font-medium text-foreground hover:underline">
                           {task.name}
                         </Link>
                       </td>
                       <td className="px-3 py-2"><StatusBadge name={task.status.name} color={task.status.color} /></td>
-                      <td className="px-3 py-2 text-zinc-600">{formatDate(task.dueDate)}</td>
+                      <td className="px-3 py-2 text-muted-foreground">{formatDate(task.dueDate)}</td>
                       <td className="px-3 py-2">
                         {task.approval ? (
                           <span className={`text-xs font-semibold ${
@@ -174,26 +174,26 @@ export default async function ClientProjectPage({
         {project.lists.map((list) => (
           <ExpandableSection key={list.id} title={list.name} count={list.tasks.length} defaultOpen>
             {list.tasks.length > 0 && (
-              <div className="overflow-hidden rounded-lg border border-zinc-200">
+              <div className="overflow-hidden rounded-lg border border-border">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+                  <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                     <tr>
-                      <th className="px-3 py-2 font-semibold">Task</th>
-                      <th className="px-3 py-2 font-semibold">Status</th>
-                      <th className="px-3 py-2 font-semibold">Due</th>
-                      <th className="px-3 py-2 font-semibold">Approval</th>
+                      <th className="px-3 py-2 font-medium">Task</th>
+                      <th className="px-3 py-2 font-medium">Status</th>
+                      <th className="px-3 py-2 font-medium">Due</th>
+                      <th className="px-3 py-2 font-medium">Approval</th>
                     </tr>
                   </thead>
                   <tbody>
                     {list.tasks.map((lt) => (
-                      <tr key={lt.id} className="border-t border-zinc-200">
+                      <tr key={lt.id} className="border-t border-border transition-colors hover:bg-muted">
                         <td className="px-3 py-2">
-                          <Link href={`/client/${slug}/tasks/${lt.task.id}`} className="font-medium text-zinc-900 hover:underline">
+                          <Link href={`/client/${slug}/tasks/${lt.task.id}`} className="font-medium text-foreground hover:underline">
                             {lt.task.name}
                           </Link>
                         </td>
                         <td className="px-3 py-2"><StatusBadge name={lt.task.status.name} color={lt.task.status.color} /></td>
-                        <td className="px-3 py-2 text-zinc-600">{formatDate(lt.task.dueDate)}</td>
+                        <td className="px-3 py-2 text-muted-foreground">{formatDate(lt.task.dueDate)}</td>
                         <td className="px-3 py-2">
                           {lt.task.approval ? (
                             <span className={`text-xs font-semibold ${
@@ -227,24 +227,24 @@ export default async function ClientProjectPage({
       {/* Time */}
       {timeEntries.length > 0 && (
         <ExpandableSection title={`Time logged · ${formatHours(totalMinutes)} h`} count={timeEntries.length}>
-          <div className="overflow-hidden rounded-lg border border-zinc-200">
+          <div className="overflow-hidden rounded-lg border border-border">
             <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+              <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-semibold">Date</th>
-                  <th className="px-3 py-2 font-semibold">Task</th>
-                  <th className="px-3 py-2 font-semibold">Notes</th>
-                  <th className="px-3 py-2 font-semibold">By</th>
-                  <th className="px-3 py-2 text-right font-semibold">Hours</th>
+                  <th className="px-3 py-2 font-medium">Date</th>
+                  <th className="px-3 py-2 font-medium">Task</th>
+                  <th className="px-3 py-2 font-medium">Notes</th>
+                  <th className="px-3 py-2 font-medium">By</th>
+                  <th className="px-3 py-2 text-right font-medium">Hours</th>
                 </tr>
               </thead>
               <tbody>
                 {timeEntries.map((e) => (
-                  <tr key={e.id} className="border-t border-zinc-200">
-                    <td className="whitespace-nowrap px-3 py-2 text-zinc-600">{formatDay(e.date)}</td>
-                    <td className="px-3 py-2 text-zinc-900">{e.task?.name ?? "General"}</td>
-                    <td className="px-3 py-2 text-zinc-600">{e.notes}</td>
-                    <td className="px-3 py-2 text-zinc-600">{e.user.name}</td>
+                  <tr key={e.id} className="border-t border-border transition-colors hover:bg-muted">
+                    <td className="whitespace-nowrap px-3 py-2 text-muted-foreground">{formatDay(e.date)}</td>
+                    <td className="px-3 py-2 text-foreground">{e.task?.name ?? "General"}</td>
+                    <td className="px-3 py-2 text-muted-foreground">{e.notes}</td>
+                    <td className="px-3 py-2 text-muted-foreground">{e.user.name}</td>
                     <td className="px-3 py-2 text-right font-mono tabular-nums">{formatHours(e.minutes)}</td>
                   </tr>
                 ))}
@@ -253,6 +253,6 @@ export default async function ClientProjectPage({
           </div>
         </ExpandableSection>
       )}
-    </main>
+    </div>
   );
 }

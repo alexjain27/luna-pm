@@ -39,24 +39,24 @@ export function KanbanBoard({
             <div key={status.id} className="flex flex-col gap-2 max-h-[calc(100vh-220px)] overflow-y-auto pr-1">
               <div className="sticky top-0 bg-background flex items-center gap-2 pb-2 border-b-2 z-10" style={{ borderColor: status.color }}>
                 <StatusBadge name={status.name} color={status.color} />
-                <span className="text-xs text-gray-500">{statusTasks.length}</span>
+                <span className="text-xs text-muted-foreground">{statusTasks.length}</span>
               </div>
               {groups.map((group) => {
                 const groupTasks = statusTasks.filter((t) => t.groupLabel === group);
                 if (groupTasks.length === 0) return null;
                 return (
                   <div key={group} className="space-y-1">
-                    <div className="text-xs font-medium text-gray-500 uppercase tracking-wide px-1">
+                    <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide px-1">
                       {group}
                     </div>
                     {groupTasks.map((task) => (
                       <a
                         key={task.id}
                         href={`/tasks/${task.id}`}
-                        className="block bg-white border border-gray-200 rounded-lg p-3 hover:shadow-sm transition-shadow"
+                        className="block bg-white border border-border rounded-lg p-3 hover:shadow-sm transition-shadow"
                       >
-                        <div className="text-sm font-medium text-gray-900 mb-1">{task.name}</div>
-                        <div className="flex items-center gap-2 text-xs text-gray-500">
+                        <div className="text-sm font-medium text-foreground mb-1">{task.name}</div>
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
                           {task.ownerName && <span>{task.ownerName}</span>}
                           {task.dueDate && (
                             <span>
@@ -73,7 +73,7 @@ export function KanbanBoard({
                                   ? "text-red-600"
                                   : task.priority === "HIGH"
                                     ? "text-orange-500"
-                                    : "text-gray-400"
+                                    : "text-muted-foreground/70"
                               }`}
                             >
                               {task.priority}

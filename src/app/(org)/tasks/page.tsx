@@ -23,67 +23,67 @@ export default async function TasksPage() {
   });
 
   return (
-    <main className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-zinc-900">Tasks</h2>
-          <p className="text-sm text-zinc-500">
+          <h1 className="text-2xl font-semibold text-foreground">Tasks</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Monitor task status, owners, and approvals.
           </p>
         </div>
         <Link
           href="/tasks/new"
-          className="rounded bg-black px-3 py-2 text-xs font-semibold text-white"
+          className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           New task
         </Link>
       </div>
       {tasks.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed border-zinc-200 p-6 text-sm text-zinc-500">
+        <p className="rounded-lg border border-dashed border-border bg-white p-6 text-sm text-muted-foreground">
           No tasks yet. Create a task to get started.
         </p>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-xl border border-zinc-200">
+        <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+            <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th className="px-4 py-3 font-semibold">Task</th>
-                <th className="px-4 py-3 font-semibold">Workspace</th>
-                <th className="px-4 py-3 font-semibold">Project</th>
-                <th className="px-4 py-3 font-semibold">Lists</th>
-                <th className="px-4 py-3 font-semibold">Owner</th>
-                <th className="px-4 py-3 font-semibold">Status</th>
-                <th className="px-4 py-3 font-semibold">Due</th>
+                <th className="px-4 py-3 font-medium">Task</th>
+                <th className="px-4 py-3 font-medium">Workspace</th>
+                <th className="px-4 py-3 font-medium">Project</th>
+                <th className="px-4 py-3 font-medium">Lists</th>
+                <th className="px-4 py-3 font-medium">Owner</th>
+                <th className="px-4 py-3 font-medium">Status</th>
+                <th className="px-4 py-3 font-medium">Due</th>
               </tr>
             </thead>
             <tbody>
               {tasks.map((task) => (
-                <tr key={task.id} className="border-t border-zinc-200">
-                  <td className="px-4 py-3 font-medium text-zinc-900">
+                <tr key={task.id} className="border-t border-border transition-colors hover:bg-muted">
+                  <td className="px-4 py-3 font-medium text-foreground">
                     <Link
                       href={`/tasks/${task.id}`}
-                      className="text-zinc-900 hover:underline"
+                      className="text-foreground hover:underline"
                     >
                       {task.name}
                     </Link>
                     {task._count.subtasks > 0 && (
-                      <span className="ml-1 text-xs text-zinc-400">
+                      <span className="ml-1 text-xs text-muted-foreground/70">
                         ({task._count.subtasks})
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     {task.workspace.name}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     {task.project?.name ?? "—"}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     {task.lists.length > 0
                       ? task.lists.map((lt) => lt.list.name).join(", ")
                       : "—"}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
                     {task.owner?.name ?? task.owner?.email ?? "—"}
                   </td>
                   <td className="px-4 py-3">
@@ -92,7 +92,7 @@ export default async function TasksPage() {
                       color={task.status.color}
                     />
                   </td>
-                  <td className="px-4 py-3 text-zinc-600">
+                  <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
                     {formatDate(task.dueDate)}
                   </td>
                 </tr>
@@ -101,6 +101,6 @@ export default async function TasksPage() {
           </table>
         </div>
       )}
-    </main>
+    </div>
   );
 }

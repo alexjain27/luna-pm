@@ -35,17 +35,17 @@ export function CommentList({
     <div className="flex flex-col gap-4">
       {comments.map((comment) => (
         <div key={comment.id} className="flex flex-col gap-2">
-          <div className="rounded-lg bg-zinc-50 p-4">
+          <div className="rounded-lg bg-muted p-4">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-sm font-semibold text-zinc-900">
+              <span className="text-sm font-semibold text-foreground">
                 {comment.author.name ?? comment.author.email}
               </span>
-              <span className="text-xs text-zinc-400">{formatDateTime(comment.createdAt)}</span>
+              <span className="text-xs text-muted-foreground/70">{formatDateTime(comment.createdAt)}</span>
             </div>
-            <p className="text-sm text-zinc-600 whitespace-pre-wrap">{comment.body}</p>
+            <p className="text-sm text-muted-foreground whitespace-pre-wrap">{comment.body}</p>
             <button
               onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
-              className="mt-2 text-xs text-zinc-400 hover:text-zinc-600 transition-colors"
+              className="mt-2 text-xs text-muted-foreground/70 hover:text-foreground transition-colors"
             >
               {replyingTo === comment.id ? "Cancel reply" : "Reply"}
             </button>
@@ -53,14 +53,14 @@ export function CommentList({
 
           {/* Existing replies */}
           {comment.replies.map((reply) => (
-            <div key={reply.id} className="ml-8 rounded-lg bg-zinc-50 p-4">
+            <div key={reply.id} className="ml-8 rounded-lg bg-muted p-4">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-sm font-semibold text-zinc-900">
+                <span className="text-sm font-semibold text-foreground">
                   {reply.author.name ?? reply.author.email}
                 </span>
-                <span className="text-xs text-zinc-400">{formatDateTime(reply.createdAt)}</span>
+                <span className="text-xs text-muted-foreground/70">{formatDateTime(reply.createdAt)}</span>
               </div>
-              <p className="text-sm text-zinc-600 whitespace-pre-wrap">{reply.body}</p>
+              <p className="text-sm text-muted-foreground whitespace-pre-wrap">{reply.body}</p>
             </div>
           ))}
 

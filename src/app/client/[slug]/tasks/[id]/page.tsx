@@ -67,14 +67,14 @@ export default async function ClientTaskPage({
   const actorId = workspace.primaryUserId ?? undefined;
 
   return (
-    <main className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {/* Header */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center gap-1 text-xs text-zinc-500 mb-1">
+      <section>
+        <div className="flex items-center gap-1 text-xs text-muted-foreground mb-1">
           <Link href={`/client/${slug}`} className="hover:underline">Overview</Link>
           {task.project && (
             <>
-              <span className="text-zinc-300">/</span>
+              <span className="text-muted-foreground/50">/</span>
               <Link href={`/client/${slug}/projects/${task.project.id}`} className="hover:underline">
                 {task.project.name}
               </Link>
@@ -87,7 +87,7 @@ export default async function ClientTaskPage({
           {task.priority !== "NORMAL" && (
             <span className={`text-xs font-semibold ${
               task.priority === "URGENT" ? "text-red-600" :
-              task.priority === "HIGH" ? "text-orange-500" : "text-gray-400"
+              task.priority === "HIGH" ? "text-orange-500" : "text-muted-foreground/70"
             }`}>
               {formatLabel(task.priority)}
             </span>
@@ -98,15 +98,15 @@ export default async function ClientTaskPage({
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
         <div className="flex flex-col gap-6">
           {/* Description */}
-          <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-2">Description</h3>
+          <section className="rounded-lg border border-border bg-white p-6 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-2">Description</h3>
             <EditDescription taskId={task.id} initialValue={task.description} actorId={actorId} />
           </section>
 
           {/* Subtasks — only shown on top-level tasks */}
           {!task.parentTaskId && (
-            <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-              <h3 className="text-sm font-semibold text-zinc-900 mb-3">
+            <section className="rounded-lg border border-border bg-white p-6 shadow-sm">
+              <h3 className="text-sm font-semibold text-foreground mb-3">
                 Subtasks {task.subtasks.length > 0 && `(${task.subtasks.length})`}
               </h3>
               {task.subtasks.length > 0 && (
@@ -114,13 +114,13 @@ export default async function ClientTaskPage({
                   {task.subtasks.map((sub) => (
                     <div
                       key={sub.id}
-                      className="flex items-center justify-between rounded-lg border border-zinc-200 px-4 py-3"
+                      className="flex items-center justify-between rounded-lg border border-border px-4 py-3"
                     >
                       <div className="flex items-center gap-3">
                         <StatusBadge name={sub.status.name} color={sub.status.color} />
-                        <span className="text-sm text-zinc-900">{sub.name}</span>
+                        <span className="text-sm text-foreground">{sub.name}</span>
                       </div>
-                      <span className="text-xs text-zinc-500">{sub.owner?.name ?? "Unassigned"}</span>
+                      <span className="text-xs text-muted-foreground">{sub.owner?.name ?? "Unassigned"}</span>
                     </div>
                   ))}
                 </div>
@@ -132,24 +132,24 @@ export default async function ClientTaskPage({
           )}
 
           {/* Comments */}
-          <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-3">Comments</h3>
+          <section className="rounded-lg border border-border bg-white p-6 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-3">Comments</h3>
             {actorId ? (
               <CommentList comments={task.comments} taskId={task.id} authorId={actorId} />
             ) : (
               task.comments.length === 0 ? (
-                <p className="text-sm text-zinc-400 italic">No comments yet.</p>
+                <p className="text-sm text-muted-foreground/70 italic">No comments yet.</p>
               ) : (
                 <div className="flex flex-col gap-4">
                   {task.comments.map((comment) => (
-                    <div key={comment.id} className="rounded-lg bg-zinc-50 p-4">
+                    <div key={comment.id} className="rounded-lg bg-muted p-4">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-semibold text-zinc-900">
+                        <span className="text-sm font-semibold text-foreground">
                           {comment.author.name ?? comment.author.email}
                         </span>
-                        <span className="text-xs text-zinc-400">{formatDateTime(comment.createdAt)}</span>
+                        <span className="text-xs text-muted-foreground/70">{formatDateTime(comment.createdAt)}</span>
                       </div>
-                      <p className="text-sm text-zinc-600 whitespace-pre-wrap">{comment.body}</p>
+                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">{comment.body}</p>
                     </div>
                   ))}
                 </div>
@@ -161,8 +161,8 @@ export default async function ClientTaskPage({
         {/* Sidebar */}
         <div className="flex flex-col gap-4">
           {/* Details */}
-          <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-3">Details</h3>
+          <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-3">Details</h3>
             <EditTaskMeta
               taskId={task.id}
               actorId={actorId}
@@ -178,8 +178,8 @@ export default async function ClientTaskPage({
           </div>
 
           {/* Attachments */}
-          <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-3">Attachments</h3>
+          <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-3">Attachments</h3>
             {actorId ? (
               <TaskFileUpload
                 taskId={task.id}
@@ -189,12 +189,12 @@ export default async function ClientTaskPage({
               />
             ) : (
               task.files.length === 0 ? (
-                <p className="text-sm text-zinc-400 italic">No attachments.</p>
+                <p className="text-sm text-muted-foreground/70 italic">No attachments.</p>
               ) : (
                 <div className="flex flex-col gap-1 text-sm">
                   {task.files.map((tf) => (
-                    <div key={tf.id} className="flex items-center gap-2 text-zinc-600">
-                      <svg className="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div key={tf.id} className="flex items-center gap-2 text-muted-foreground">
+                      <svg className="w-4 h-4 text-muted-foreground/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                           d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                       </svg>
@@ -208,8 +208,8 @@ export default async function ClientTaskPage({
 
           {/* Approval */}
           {task.approval && (
-            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-              <h3 className="text-sm font-semibold text-zinc-900 mb-3">Approval</h3>
+            <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+              <h3 className="text-sm font-semibold text-foreground mb-3">Approval</h3>
               <div className="text-sm">
                 <span className={`font-semibold ${
                   task.approval.status === "APPROVED" ? "text-emerald-600" :
@@ -219,10 +219,10 @@ export default async function ClientTaskPage({
                   {formatLabel(task.approval.status)}
                 </span>
                 {task.approval.note && (
-                  <p className="mt-2 text-xs text-zinc-600">{task.approval.note}</p>
+                  <p className="mt-2 text-xs text-muted-foreground">{task.approval.note}</p>
                 )}
                 {task.approval.decidedBy && (
-                  <p className="mt-1 text-xs text-zinc-400">
+                  <p className="mt-1 text-xs text-muted-foreground/70">
                     by {task.approval.decidedBy.name} on {formatDate(task.approval.decidedAt)}
                   </p>
                 )}
@@ -234,6 +234,6 @@ export default async function ClientTaskPage({
           <TaskActivityLog entries={activityLogs} />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

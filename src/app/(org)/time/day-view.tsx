@@ -9,7 +9,7 @@ import { ProjectTaskSelect } from "./project-task-select";
 import type { EntryVM, ProjectOption } from "./types";
 
 const inputClass =
-  "h-8 rounded-lg border border-zinc-200 bg-white px-2 text-sm text-zinc-900 outline-none focus:border-zinc-400";
+  "h-8 rounded-lg border border-border bg-white px-2 text-sm text-foreground outline-none focus:border-ring";
 
 async function send(url: string, method: string, body?: unknown) {
   const res = await fetch(url, {
@@ -95,7 +95,7 @@ function EntryForm({
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+    <form onSubmit={submit} className="flex flex-col gap-3 rounded-lg border border-border bg-muted p-4">
       <div className="flex flex-wrap gap-2">
         <ProjectTaskSelect
           projects={projects}
@@ -123,7 +123,7 @@ function EntryForm({
           value={duration}
           onChange={(e) => setDuration(e.target.value)}
         />
-        <label className="flex items-center gap-1.5 text-sm text-zinc-600">
+        <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <input
             type="checkbox"
             checked={billable}
@@ -138,14 +138,14 @@ function EntryForm({
         <button
           type="submit"
           disabled={saving}
-          className="rounded bg-black px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"
+          className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
         >
           {initial ? "Save" : startsTimer ? "Start timer" : "Save entry"}
         </button>
         <button
           type="button"
           onClick={onDone}
-          className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700"
+          className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary"
         >
           Cancel
         </button>
@@ -183,7 +183,7 @@ function EntryRow({
 
   if (editing) {
     return (
-      <li className="border-t border-zinc-200 p-3">
+      <li className="border-t border-border p-3">
         <EntryForm
           projects={projects}
           date={entry.date}
@@ -196,13 +196,13 @@ function EntryRow({
   }
 
   return (
-    <li className={`flex items-center gap-4 border-t border-zinc-200 px-4 py-3 ${running ? "bg-emerald-50/50" : ""}`}>
+    <li className={`flex items-center gap-4 border-t border-border px-4 py-3 ${running ? "bg-emerald-50/50" : ""}`}>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-zinc-900">{entry.projectName}</span>
-          <span className="text-xs text-zinc-400">({entry.workspaceName})</span>
+          <span className="font-medium text-foreground">{entry.projectName}</span>
+          <span className="text-xs text-muted-foreground/70">({entry.workspaceName})</span>
           {!entry.billable && (
-            <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-zinc-500">
+            <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase text-muted-foreground">
               Non-billable
             </span>
           )}
@@ -212,13 +212,13 @@ function EntryRow({
             </span>
           )}
         </div>
-        <div className="text-sm text-zinc-600">
+        <div className="text-sm text-muted-foreground">
           {entry.taskName ?? "General"}
-          {entry.notes && <span className="text-zinc-400"> — {entry.notes}</span>}
+          {entry.notes && <span className="text-muted-foreground/70"> — {entry.notes}</span>}
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
       </div>
-      <span suppressHydrationWarning className={`w-24 text-right font-mono text-lg tabular-nums ${running ? "text-emerald-700" : "text-zinc-900"}`}>
+      <span suppressHydrationWarning className={`w-24 text-right font-mono text-lg tabular-nums ${running ? "text-emerald-700" : "text-foreground"}`}>
         {elapsedLabel(entry.minutes, entry.timerStartedAt, now)}
       </span>
       {!locked && (
@@ -228,14 +228,14 @@ function EntryRow({
               act(() => send(`/api/time-entries/${entry.id}`, "PATCH", { action: running ? "stop" : "start" }))
             }
             className={`w-16 rounded px-2 py-1.5 text-xs font-semibold ${
-              running ? "bg-emerald-600 text-white" : "border border-zinc-200 bg-white text-zinc-700"
+              running ? "bg-emerald-600 text-white" : "border border-border bg-white text-foreground/80"
             }`}
           >
             {running ? "Stop" : "Start"}
           </button>
           <button
             onClick={() => setEditing(true)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1.5 text-xs font-semibold text-zinc-700"
+            className="rounded-md border border-border bg-white px-2 py-1.5 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary"
           >
             Edit
           </button>
@@ -280,16 +280,16 @@ export function DayView({
         <div>
           <button
             onClick={() => setAdding(true)}
-            className="rounded bg-black px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             + Track time
           </button>
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
         {entries.length === 0 ? (
-          <p className="p-6 text-sm text-zinc-500">No time tracked for this day.</p>
+          <p className="p-6 text-sm text-muted-foreground">No time tracked for this day.</p>
         ) : (
           <ul className="-mt-px">
             {entries.map((e) => (
@@ -297,9 +297,9 @@ export function DayView({
             ))}
           </ul>
         )}
-        <div className="flex justify-end gap-4 border-t border-zinc-200 bg-zinc-50 px-4 py-3 text-sm">
-          <span className="text-zinc-500">Total</span>
-          <span suppressHydrationWarning className="w-24 text-right font-mono font-semibold tabular-nums text-zinc-900">
+        <div className="flex justify-end gap-4 border-t border-border bg-muted px-4 py-3 text-sm">
+          <span className="text-muted-foreground">Total</span>
+          <span suppressHydrationWarning className="w-24 text-right font-mono font-semibold tabular-nums text-foreground">
             {formatMinutes(totalMinutes)}
           </span>
           <span className="w-[13.5rem]" />

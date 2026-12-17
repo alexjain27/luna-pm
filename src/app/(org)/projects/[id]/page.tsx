@@ -131,44 +131,44 @@ export default async function ProjectDetailPage({
   const rootFiles = project.files;
 
   return (
-    <main className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {/* Header */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <section>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs">
-              <Link href={`/workspaces/${project.workspace.id}`} className="text-zinc-500 hover:underline">
+              <Link href={`/workspaces/${project.workspace.id}`} className="text-muted-foreground hover:underline">
                 {project.workspace.name}
               </Link>
-              <span className="text-zinc-300">/</span>
-              <span className="font-semibold uppercase tracking-wide text-zinc-500">Project</span>
+              <span className="text-muted-foreground/50">/</span>
+              <span className="font-semibold uppercase tracking-wide text-muted-foreground">Project</span>
             </div>
-            <h2 className="mt-1 text-2xl font-semibold text-zinc-900">
+            <h1 className="mt-1 text-2xl font-semibold text-foreground">
               {project.name}
-            </h2>
+            </h1>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                 project.status === "ACTIVE" ? "bg-emerald-50 text-emerald-700" :
                 project.status === "PENDING" ? "bg-amber-50 text-amber-700" :
                 project.status === "INTAKE" ? "bg-blue-50 text-blue-700" :
-                "bg-zinc-100 text-zinc-600"
+                "bg-secondary text-muted-foreground"
               }`}>
                 {formatLabel(project.status)}
               </span>
               {project.startDate && (
-                <span className="text-sm text-zinc-500">
+                <span className="text-sm text-muted-foreground">
                   {formatDate(project.startDate)} — {formatDate(project.endDate)}
                 </span>
               )}
             </div>
             {project.description && (
-              <p className="mt-2 text-sm text-zinc-600">{project.description}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{project.description}</p>
             )}
             {project.customFieldValues.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-3 text-sm">
                 {project.customFieldValues.map((cfv) => (
-                  <span key={cfv.id} className="text-zinc-500">
-                    <span className="font-medium text-zinc-700">{cfv.customField.name}:</span> {cfv.value}
+                  <span key={cfv.id} className="text-muted-foreground">
+                    <span className="font-medium text-foreground/80">{cfv.customField.name}:</span> {cfv.value}
                   </span>
                 ))}
               </div>
@@ -177,13 +177,13 @@ export default async function ProjectDetailPage({
           <div className="flex gap-2">
             <Link
               href={`/tasks/new?workspaceId=${project.workspace.id}&projectId=${project.id}`}
-              className="rounded bg-black px-3 py-2 text-xs font-semibold text-white"
+              className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               New task
             </Link>
             <Link
               href={`/workspaces/${project.workspace.id}`}
-              className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700"
+              className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary"
             >
               Back
             </Link>
@@ -193,37 +193,37 @@ export default async function ProjectDetailPage({
 
       {/* Two-column layout */}
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <div>
+        <div className="min-w-0">
           <Tabs tabs={[{ id: "lists", label: "Lists" }, { id: "kanban", label: "Kanban" }]}>
             {/* Lists Tab */}
             <div className="flex flex-col gap-4">
               {/* Direct project tasks */}
               {directTasks.length > 0 && (
                 <ExpandableSection title="Direct Tasks" count={directTasks.length} defaultOpen>
-                  <div className="overflow-hidden rounded-lg border border-zinc-200">
+                  <div className="overflow-hidden rounded-lg border border-border">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+                      <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                         <tr>
-                          <th className="px-3 py-2 font-semibold">Task</th>
-                          <th className="px-3 py-2 font-semibold">Owner</th>
-                          <th className="px-3 py-2 font-semibold">Status</th>
-                          <th className="px-3 py-2 font-semibold">Due</th>
+                          <th className="px-3 py-2 font-medium">Task</th>
+                          <th className="px-3 py-2 font-medium">Owner</th>
+                          <th className="px-3 py-2 font-medium">Status</th>
+                          <th className="px-3 py-2 font-medium">Due</th>
                         </tr>
                       </thead>
                       <tbody>
                         {directTasks.map((task) => (
-                          <tr key={task.id} className="border-t border-zinc-200">
+                          <tr key={task.id} className="border-t border-border transition-colors hover:bg-muted">
                             <td className="px-3 py-2">
-                              <Link href={`/tasks/${task.id}`} className="font-medium text-zinc-900 hover:underline">
+                              <Link href={`/tasks/${task.id}`} className="font-medium text-foreground hover:underline">
                                 {task.name}
                               </Link>
                               {task._count.subtasks > 0 && (
-                                <span className="ml-1 text-xs text-zinc-400">+{task._count.subtasks}</span>
+                                <span className="ml-1 text-xs text-muted-foreground/70">+{task._count.subtasks}</span>
                               )}
                             </td>
-                            <td className="px-3 py-2 text-zinc-600">{task.owner?.name ?? "—"}</td>
+                            <td className="px-3 py-2 text-muted-foreground">{task.owner?.name ?? "—"}</td>
                             <td className="px-3 py-2"><StatusBadge name={task.status.name} color={task.status.color} /></td>
-                            <td className="px-3 py-2 text-zinc-600">{formatDate(task.dueDate)}</td>
+                            <td className="px-3 py-2 text-muted-foreground">{formatDate(task.dueDate)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -236,32 +236,32 @@ export default async function ProjectDetailPage({
               {project.lists.map((list) => (
                 <ExpandableSection key={list.id} title={list.name} count={list.tasks.length} defaultOpen>
                   {list.tasks.length === 0 ? (
-                    <p className="text-xs italic text-zinc-400">No tasks in this list.</p>
+                    <p className="text-xs italic text-muted-foreground/70">No tasks in this list.</p>
                   ) : (
-                    <div className="overflow-hidden rounded-lg border border-zinc-200">
+                    <div className="overflow-hidden rounded-lg border border-border">
                       <table className="w-full text-left text-sm">
-                        <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+                        <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                           <tr>
-                            <th className="px-3 py-2 font-semibold">Task</th>
-                            <th className="px-3 py-2 font-semibold">Owner</th>
-                            <th className="px-3 py-2 font-semibold">Status</th>
-                            <th className="px-3 py-2 font-semibold">Due</th>
+                            <th className="px-3 py-2 font-medium">Task</th>
+                            <th className="px-3 py-2 font-medium">Owner</th>
+                            <th className="px-3 py-2 font-medium">Status</th>
+                            <th className="px-3 py-2 font-medium">Due</th>
                           </tr>
                         </thead>
                         <tbody>
                           {list.tasks.map((lt) => (
-                            <tr key={lt.id} className="border-t border-zinc-200">
+                            <tr key={lt.id} className="border-t border-border transition-colors hover:bg-muted">
                               <td className="px-3 py-2">
-                                <Link href={`/tasks/${lt.task.id}`} className="font-medium text-zinc-900 hover:underline">
+                                <Link href={`/tasks/${lt.task.id}`} className="font-medium text-foreground hover:underline">
                                   {lt.task.name}
                                 </Link>
                                 {lt.task._count.subtasks > 0 && (
-                                  <span className="ml-1 text-xs text-zinc-400">+{lt.task._count.subtasks}</span>
+                                  <span className="ml-1 text-xs text-muted-foreground/70">+{lt.task._count.subtasks}</span>
                                 )}
                               </td>
-                              <td className="px-3 py-2 text-zinc-600">{lt.task.owner?.name ?? "—"}</td>
+                              <td className="px-3 py-2 text-muted-foreground">{lt.task.owner?.name ?? "—"}</td>
                               <td className="px-3 py-2"><StatusBadge name={lt.task.status.name} color={lt.task.status.color} /></td>
-                              <td className="px-3 py-2 text-zinc-600">{formatDate(lt.task.dueDate)}</td>
+                              <td className="px-3 py-2 text-muted-foreground">{formatDate(lt.task.dueDate)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -272,7 +272,7 @@ export default async function ProjectDetailPage({
               ))}
 
               {directTasks.length === 0 && project.lists.length === 0 && (
-                <p className="rounded-xl border border-dashed border-zinc-200 p-6 text-sm text-zinc-500">
+                <p className="rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
                   No tasks or lists yet.
                 </p>
               )}
@@ -284,7 +284,7 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Sidebar */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 self-start">
           <ProjectBillingCard
             projectId={project.id}
             billable={project.billable}
@@ -299,12 +299,12 @@ export default async function ProjectDetailPage({
             }))}
             currency={billingSettings.currency}
           />
-          <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-3">Assets</h3>
+          <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+            <h3 className="text-sm font-semibold text-foreground mb-3">Assets</h3>
             <FileTree folders={folderTree} rootFiles={rootFiles} />
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

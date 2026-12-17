@@ -55,7 +55,7 @@ export function NewTaskForm({
     return (
       <button
         onClick={() => setOpen(true)}
-        className="mt-3 flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-600 transition-colors"
+        className="mt-3 flex items-center gap-1 text-xs text-muted-foreground/70 hover:text-foreground transition-colors"
       >
         <span className="text-sm leading-none">+</span> Add task
       </button>
@@ -69,12 +69,12 @@ export function NewTaskForm({
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="Task name"
-        className="flex-1 rounded border border-zinc-300 px-3 py-1.5 text-sm focus:border-zinc-500 focus:outline-none"
+        className="flex-1 rounded-md border border-input bg-white px-3 py-1.5 text-sm focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20"
       />
       <button
         type="submit"
         disabled={submitting || !name.trim()}
-        className="rounded bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+        className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
       >
         {submitting ? "Adding…" : "Add"}
       </button>
@@ -84,7 +84,7 @@ export function NewTaskForm({
           setOpen(false);
           setName("");
         }}
-        className="text-xs text-zinc-400 hover:text-zinc-600"
+        className="text-xs text-muted-foreground/70 hover:text-foreground"
       >
         Cancel
       </button>

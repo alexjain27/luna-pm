@@ -70,13 +70,13 @@ export function EditTaskMeta({
   return (
     <dl className="flex flex-col gap-3 text-sm">
       <div className="flex items-center justify-between gap-2">
-        <dt className="text-zinc-500 shrink-0">Status</dt>
+        <dt className="text-muted-foreground shrink-0">Status</dt>
         <dd>
           <select
             defaultValue={currentStatusId}
             disabled={saving}
             onChange={(e) => patch("statusId", e.target.value)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-zinc-400 focus:outline-none disabled:opacity-50"
+            className="rounded-md border border-input bg-white px-2 py-1 text-xs focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:opacity-50"
           >
             {statuses.map((s) => (
               <option key={s.id} value={s.id}>{s.name}</option>
@@ -86,13 +86,13 @@ export function EditTaskMeta({
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <dt className="text-zinc-500 shrink-0">Priority</dt>
+        <dt className="text-muted-foreground shrink-0">Priority</dt>
         <dd>
           <select
             defaultValue={currentPriority}
             disabled={saving}
             onChange={(e) => patch("priority", e.target.value)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-zinc-400 focus:outline-none disabled:opacity-50"
+            className="rounded-md border border-input bg-white px-2 py-1 text-xs focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:opacity-50"
           >
             {(["URGENT", "HIGH", "NORMAL", "LOW"] as Priority[]).map((p) => (
               <option key={p} value={p}>{formatLabel(p)}</option>
@@ -102,13 +102,13 @@ export function EditTaskMeta({
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <dt className="text-zinc-500 shrink-0">Owner</dt>
+        <dt className="text-muted-foreground shrink-0">Owner</dt>
         <dd>
           <select
             defaultValue={currentOwnerId ?? ""}
             disabled={saving}
             onChange={(e) => patch("ownerId", e.target.value || null)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-zinc-400 focus:outline-none disabled:opacity-50 max-w-[140px]"
+            className="rounded-md border border-input bg-white px-2 py-1 text-xs focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:opacity-50 max-w-[140px]"
           >
             <option value="">— Unassigned</option>
             {users.map((u) => (
@@ -119,13 +119,13 @@ export function EditTaskMeta({
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <dt className="text-zinc-500 shrink-0">Requestor</dt>
+        <dt className="text-muted-foreground shrink-0">Requestor</dt>
         <dd>
           <select
             defaultValue={currentRequestorId ?? ""}
             disabled={saving}
             onChange={(e) => patch("requestorId", e.target.value || null)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-zinc-400 focus:outline-none disabled:opacity-50 max-w-[140px]"
+            className="rounded-md border border-input bg-white px-2 py-1 text-xs focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:opacity-50 max-w-[140px]"
           >
             <option value="">— None</option>
             {users.map((u) => (
@@ -136,27 +136,27 @@ export function EditTaskMeta({
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <dt className="text-zinc-500 shrink-0">Start date</dt>
+        <dt className="text-muted-foreground shrink-0">Start date</dt>
         <dd>
           <input
             type="date"
             defaultValue={toDateInputValue(currentStartDate)}
             disabled={saving}
             onBlur={(e) => patch("startDate", e.target.value || null)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-zinc-400 focus:outline-none disabled:opacity-50"
+            className="rounded-md border border-input bg-white px-2 py-1 text-xs focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:opacity-50"
           />
         </dd>
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <dt className="text-zinc-500 shrink-0">Due date</dt>
+        <dt className="text-muted-foreground shrink-0">Due date</dt>
         <dd>
           <input
             type="datetime-local"
             defaultValue={toDateTimeInputValue(currentDueDate)}
             disabled={saving}
             onBlur={(e) => patch("dueDate", e.target.value || null)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-zinc-400 focus:outline-none disabled:opacity-50"
+            className="rounded-md border border-input bg-white px-2 py-1 text-xs focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/20 disabled:opacity-50"
           />
         </dd>
       </div>

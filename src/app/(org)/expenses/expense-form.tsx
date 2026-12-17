@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { parseMoneyToCents, todayKey } from "@/lib/billing-format";
 
 const inputClass =
-  "h-8 rounded-lg border border-zinc-200 bg-white px-2 text-sm text-zinc-900 outline-none focus:border-zinc-400";
+  "h-8 rounded-lg border border-border bg-white px-2 text-sm text-foreground outline-none focus:border-ring";
 
 export type ExpenseFormProject = { id: string; name: string; workspaceName: string };
 export type ExpenseInitial = {
@@ -85,7 +85,7 @@ export function ExpenseForm({
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+    <form onSubmit={submit} className="flex flex-col gap-3 rounded-lg border border-border bg-muted p-4">
       <div className="flex flex-wrap gap-2">
         <select aria-label="Project" className={`${inputClass} min-w-56`} value={projectId} onChange={(e) => setProjectId(e.target.value)}>
           <option value="">Select project…</option>
@@ -118,21 +118,21 @@ export function ExpenseForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
         />
-        <label className="flex items-center gap-1.5 text-sm text-zinc-600">
+        <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <input type="checkbox" checked={billable} onChange={(e) => setBillable(e.target.checked)} />
           Billable
         </label>
-        <label className="text-sm text-zinc-600">
+        <label className="text-sm text-muted-foreground">
           <span className="mr-1">Receipt{initial?.receiptFilename ? ` (replace ${initial.receiptFilename})` : ""}:</span>
           <input ref={fileRef} type="file" accept="image/*,application/pdf" className="text-xs" />
         </label>
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <div className="flex gap-2">
-        <button type="submit" disabled={saving} className="rounded bg-black px-3 py-2 text-xs font-semibold text-white disabled:opacity-50">
+        <button type="submit" disabled={saving} className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50">
           {saving ? "Saving…" : initial ? "Save" : "Add expense"}
         </button>
-        <button type="button" onClick={onDone} className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700">
+        <button type="button" onClick={onDone} className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary">
           Cancel
         </button>
       </div>

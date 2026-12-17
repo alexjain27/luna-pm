@@ -22,36 +22,36 @@ export default async function ClientInvoicesPage({ params }: { params: Promise<{
   const balance = invoices.filter((i) => i.status === "SENT").reduce((s, i) => s + invoiceTotals(i).totalCents, 0);
 
   return (
-    <main className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <div>
-        <h2 className="text-2xl font-semibold text-zinc-900">Invoices</h2>
-        <p className="mt-1 text-sm text-zinc-500">Balance due: {money(balance)}</p>
+        <h2 className="text-2xl font-semibold text-foreground">Invoices</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Balance due: {money(balance)}</p>
       </div>
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+          <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
             <tr>
-              <th className="px-4 py-2 font-semibold">Invoice</th>
-              <th className="px-4 py-2 font-semibold">Issued</th>
-              <th className="px-4 py-2 font-semibold">Due</th>
-              <th className="px-4 py-2 font-semibold">Status</th>
-              <th className="px-4 py-2 text-right font-semibold">Total</th>
+              <th className="px-4 py-2 font-medium">Invoice</th>
+              <th className="px-4 py-2 font-medium">Issued</th>
+              <th className="px-4 py-2 font-medium">Due</th>
+              <th className="px-4 py-2 font-medium">Status</th>
+              <th className="px-4 py-2 text-right font-medium">Total</th>
             </tr>
           </thead>
           <tbody>
             {invoices.length === 0 && (
-              <tr><td colSpan={5} className="px-4 py-6 text-zinc-500">No invoices yet.</td></tr>
+              <tr><td colSpan={5} className="px-4 py-6 text-muted-foreground">No invoices yet.</td></tr>
             )}
             {invoices.map((inv) => (
-              <tr key={inv.id} className="border-t border-zinc-200">
+              <tr key={inv.id} className="border-t border-border transition-colors hover:bg-muted">
                 <td className="px-4 py-2">
-                  <Link href={`/client/${slug}/invoices/${inv.id}`} className="font-mono font-medium text-zinc-900 hover:underline">
+                  <Link href={`/client/${slug}/invoices/${inv.id}`} className="font-mono font-medium text-foreground hover:underline">
                     {inv.number}
                   </Link>
-                  {inv.subject && <div className="text-xs text-zinc-500">{inv.subject}</div>}
+                  {inv.subject && <div className="text-xs text-muted-foreground">{inv.subject}</div>}
                 </td>
-                <td className="px-4 py-2 text-zinc-600">{formatDay(inv.issueDate)}</td>
-                <td className="px-4 py-2 text-zinc-600">{formatDay(inv.dueDate)}</td>
+                <td className="px-4 py-2 text-muted-foreground">{formatDay(inv.issueDate)}</td>
+                <td className="px-4 py-2 text-muted-foreground">{formatDay(inv.dueDate)}</td>
                 <td className="px-4 py-2"><InvoiceStatusBadge status={inv.status} overdue={isOverdue(inv)} /></td>
                 <td className="px-4 py-2 text-right font-mono tabular-nums">{money(invoiceTotals(inv).totalCents)}</td>
               </tr>
@@ -59,6 +59,6 @@ export default async function ClientInvoicesPage({ params }: { params: Promise<{
           </tbody>
         </table>
       </div>
-    </main>
+    </div>
   );
 }

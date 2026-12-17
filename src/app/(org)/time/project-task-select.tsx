@@ -3,7 +3,7 @@
 import type { ProjectOption } from "./types";
 
 const selectClass =
-  "h-8 rounded-lg border border-zinc-200 bg-white px-2 text-sm text-zinc-900 outline-none focus:border-zinc-400";
+  "h-8 rounded-lg border border-border bg-white px-2 text-sm text-foreground outline-none focus:border-ring";
 
 export function ProjectTaskSelect({
   projects,
