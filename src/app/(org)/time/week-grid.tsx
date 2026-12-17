@@ -38,8 +38,8 @@ function Cell({
       <Link
         href={`/time?date=${date}&view=day${userParam}`}
         title={running ? "Timer running — open day view" : "Multiple or invoiced entries — open day view"}
-        className={`block rounded-md px-2 py-1.5 text-right font-mono text-sm tabular-nums hover:bg-zinc-100 ${
-          running ? "text-emerald-700" : "text-zinc-500"
+        className={`block rounded-md px-2 py-1.5 text-right font-mono text-sm tabular-nums hover:bg-secondary ${
+          running ? "text-emerald-700" : "text-muted-foreground"
         }`}
       >
         {formatMinutes(total)}
@@ -99,8 +99,8 @@ function Cell({
       onKeyDown={(e) => {
         if (e.key === "Enter") (e.target as HTMLInputElement).blur();
       }}
-      className={`h-8 w-full rounded-md border px-2 text-right font-mono text-sm tabular-nums outline-none focus:border-zinc-400 ${
-        error ? "border-red-400 bg-red-50" : "border-zinc-200 bg-white"
+      className={`h-8 w-full rounded-md border px-2 text-right font-mono text-sm tabular-nums outline-none focus:border-ring ${
+        error ? "border-red-400 bg-red-50" : "border-border bg-white"
       }`}
       placeholder="0:00"
     />
@@ -153,11 +153,11 @@ export function WeekGrid({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
+      <div className="overflow-x-auto rounded-lg border border-border bg-white">
         <table className="w-full text-sm">
-          <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+          <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
             <tr>
-              <th className="px-4 py-2 text-left font-semibold">Project / Task</th>
+              <th className="px-4 py-2 text-left font-medium">Project / Task</th>
               {days.map((d) => (
                 <th key={d} className="w-24 px-1 py-2 text-right font-semibold">
                   <Link href={`/time?date=${d}&view=day${userParam}`} className="hover:underline">
@@ -165,13 +165,13 @@ export function WeekGrid({
                   </Link>
                 </th>
               ))}
-              <th className="w-20 px-4 py-2 text-right font-semibold">Total</th>
+              <th className="w-20 px-4 py-2 text-right font-medium">Total</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={days.length + 2} className="px-4 py-6 text-zinc-500">
+                <td colSpan={days.length + 2} className="px-4 py-6 text-muted-foreground">
                   No time this week. Add a row to start filling in your timesheet.
                 </td>
               </tr>
@@ -179,12 +179,12 @@ export function WeekGrid({
             {rows.map((r) => {
               const l = label(r);
               return (
-                <tr key={rowKey(r)} className="border-t border-zinc-200">
+                <tr key={rowKey(r)} className="border-t border-border transition-colors hover:bg-muted">
                   <td className="px-4 py-2">
-                    <div className="font-medium text-zinc-900">
-                      {l.project} <span className="text-xs font-normal text-zinc-400">({l.workspace})</span>
+                    <div className="font-medium text-foreground">
+                      {l.project} <span className="text-xs font-normal text-muted-foreground/70">({l.workspace})</span>
                     </div>
-                    <div className="text-xs text-zinc-500">{l.task}</div>
+                    <div className="text-xs text-muted-foreground">{l.task}</div>
                   </td>
                   {days.map((d) => {
                     const cellEntries = entryFor(r, d);
@@ -208,9 +208,9 @@ export function WeekGrid({
               );
             })}
           </tbody>
-          <tfoot className="border-t border-zinc-200 bg-zinc-50">
+          <tfoot className="border-t border-border bg-muted">
             <tr>
-              <td className="px-4 py-2 text-xs font-semibold uppercase text-zinc-500">Total</td>
+              <td className="px-4 py-2 text-xs font-semibold uppercase text-muted-foreground">Total</td>
               {days.map((d) => (
                 <td key={d} className="px-3 py-2 text-right font-mono font-semibold tabular-nums">
                   {formatMinutes(dayTotal(d))}
@@ -223,7 +223,7 @@ export function WeekGrid({
       </div>
 
       {adding ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-3">
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted p-3">
           <ProjectTaskSelect
             projects={projects}
             projectId={newProject}
@@ -241,13 +241,13 @@ export function WeekGrid({
               setNewProject("");
               setNewTask("");
             }}
-            className="rounded bg-black px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"
+            className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
           >
             Add row
           </button>
           <button
             onClick={() => setAdding(false)}
-            className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700"
+            className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary"
           >
             Cancel
           </button>
@@ -256,7 +256,7 @@ export function WeekGrid({
         <div>
           <button
             onClick={() => setAdding(true)}
-            className="rounded border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700"
+            className="rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary"
           >
             + Add row
           </button>

@@ -25,14 +25,14 @@ export function InvoiceActions({ id, status }: { id: string; status: string }) {
   const setStatus = (s: string) => run({ method: "PATCH", body: JSON.stringify({ status: s }) });
 
   const btn = "rounded px-3 py-2 text-xs font-semibold disabled:opacity-50";
-  const secondary = `${btn} border border-zinc-200 bg-white text-zinc-700`;
+  const secondary = `${btn} border border-border bg-white text-foreground/80`;
 
   return (
     <div className="flex items-center gap-2">
       {error && <span className="text-sm text-red-600">{error}</span>}
       {status === "DRAFT" && (
         <>
-          <button disabled={busy} className={`${btn} bg-black text-white`} onClick={() => setStatus("SENT")}>
+          <button disabled={busy} className={`${btn} bg-primary text-white`} onClick={() => setStatus("SENT")}>
             Mark as sent
           </button>
           <button

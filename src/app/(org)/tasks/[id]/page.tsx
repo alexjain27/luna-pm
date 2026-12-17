@@ -186,18 +186,18 @@ export default async function TaskDetailPage({
         <div className="flex flex-col gap-4">
           {/* Time */}
           {task.projectId && (
-            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
+            <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
               <div className="mb-3 flex items-baseline justify-between">
-                <h3 className="text-sm font-semibold text-zinc-900">Time</h3>
-                <span className="text-sm tabular-nums text-zinc-700">
+                <h3 className="text-sm font-semibold text-foreground">Time</h3>
+                <span className="text-sm tabular-nums text-foreground/80">
                   {formatHours(loggedMinutes)} h
                   {task.timeEstimate ? (
-                    <span className="text-zinc-400"> / {formatHours(task.timeEstimate)} h est.</span>
+                    <span className="text-muted-foreground/70"> / {formatHours(task.timeEstimate)} h est.</span>
                   ) : null}
                 </span>
               </div>
               {task.timeEstimate ? (
-                <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-zinc-100">
+                <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-secondary">
                   <div
                     className={`h-full rounded-full ${loggedMinutes > task.timeEstimate ? "bg-red-500" : "bg-emerald-500"}`}
                     style={{ width: `${Math.min(100, (loggedMinutes / task.timeEstimate) * 100)}%` }}

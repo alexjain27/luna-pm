@@ -61,7 +61,7 @@ export default async function ExpensesPage({
         users={users.map((u) => ({ id: u.id, name: u.name ?? u.email ?? "" }))}
       />
       {categories.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-zinc-200 p-6 text-sm text-zinc-500">
+        <p className="rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
           Add expense categories in Settings before logging expenses.
         </p>
       ) : (

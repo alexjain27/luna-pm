@@ -34,7 +34,7 @@ export function CreateInvoiceButton(props: {
   return (
     <div className="flex items-center gap-3">
       {error && <span className="text-sm text-red-600">{error}</span>}
-      <button onClick={create} disabled={saving} className="rounded bg-black px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <button onClick={create} disabled={saving} className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50">
         {saving ? "Creating…" : "Create draft invoice"}
       </button>
     </div>

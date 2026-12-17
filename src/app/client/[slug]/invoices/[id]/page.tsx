@@ -19,9 +19,9 @@ export default async function ClientInvoicePage({ params }: { params: Promise<{ 
   const settings = await getBillingSettings();
 
   return (
-    <main className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between print:hidden">
-        <Link href={`/client/${slug}/invoices`} className="text-xs text-zinc-500 hover:underline">← Invoices</Link>
+        <Link href={`/client/${slug}/invoices`} className="text-xs text-muted-foreground hover:underline">← Invoices</Link>
         <PrintButton />
       </div>
       <InvoiceDocument
@@ -30,6 +30,6 @@ export default async function ClientInvoicePage({ params }: { params: Promise<{ 
         currency={settings.currency}
         totals={invoiceTotals(invoice)}
       />
-    </main>
+    </div>
   );
 }

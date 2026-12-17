@@ -38,7 +38,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4 print:hidden">
         <div>
-          <Link href="/invoices" className="text-xs text-zinc-500 hover:underline">← Invoices</Link>
+          <Link href="/invoices" className="text-xs text-muted-foreground hover:underline">← Invoices</Link>
           <div className="mt-1 flex items-center gap-3">
             <h1 className="font-mono text-2xl font-semibold text-foreground">{invoice.number}</h1>
             <InvoiceStatusBadge status={invoice.status} overdue={isOverdue(invoice)} />
@@ -90,33 +90,33 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
       </div>
 
       {(invoice.timeEntries.length > 0 || invoice.expenses.length > 0) && (
-        <details className="rounded-xl border border-zinc-200 bg-white print:hidden">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-zinc-900">
+        <details className="rounded-lg border border-border bg-white print:hidden">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-foreground">
             Billed work: {invoice.timeEntries.length} time entries, {invoice.expenses.length} expenses
           </summary>
           <table className="w-full text-left text-sm">
             <tbody>
               {invoice.timeEntries.map((e) => (
-                <tr key={e.id} className="border-t border-zinc-200">
-                  <td className="whitespace-nowrap px-4 py-2 text-zinc-600">{formatDay(e.date)}</td>
+                <tr key={e.id} className="border-t border-border transition-colors hover:bg-muted">
+                  <td className="whitespace-nowrap px-4 py-2 text-muted-foreground">{formatDay(e.date)}</td>
                   <td className="px-4 py-2">{e.project.name} — {e.task?.name ?? "General"}</td>
-                  <td className="px-4 py-2 text-zinc-500">{e.notes}</td>
-                  <td className="px-4 py-2 text-zinc-600">{e.user.name}</td>
+                  <td className="px-4 py-2 text-muted-foreground">{e.notes}</td>
+                  <td className="px-4 py-2 text-muted-foreground">{e.user.name}</td>
                   <td className="px-4 py-2 text-right font-mono tabular-nums">{formatHours(e.minutes)} h</td>
                 </tr>
               ))}
               {invoice.expenses.map((x) => (
-                <tr key={x.id} className="border-t border-zinc-200">
-                  <td className="whitespace-nowrap px-4 py-2 text-zinc-600">{formatDay(x.date)}</td>
+                <tr key={x.id} className="border-t border-border transition-colors hover:bg-muted">
+                  <td className="whitespace-nowrap px-4 py-2 text-muted-foreground">{formatDay(x.date)}</td>
                   <td className="px-4 py-2">{x.project.name} — {x.category.name}</td>
-                  <td className="px-4 py-2 text-zinc-500">{x.notes}</td>
+                  <td className="px-4 py-2 text-muted-foreground">{x.notes}</td>
                   <td className="px-4 py-2" />
                   <td className="px-4 py-2 text-right font-mono tabular-nums">{money(x.amountCents)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="border-t border-zinc-200 px-4 py-2 text-xs text-zinc-500">
+          <p className="border-t border-border px-4 py-2 text-xs text-muted-foreground">
             These rows are locked while on this invoice. Deleting the draft or voiding the invoice releases them.
           </p>
         </details>

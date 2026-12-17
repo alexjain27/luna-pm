@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { RateInput } from "@/components/rate-input";
 
 const inputClass =
-  "h-8 w-full rounded-lg border border-zinc-200 bg-white px-2 text-sm text-zinc-900 outline-none focus:border-zinc-400";
-const card = "rounded-xl border border-zinc-200 bg-white p-5";
+  "h-8 w-full rounded-lg border border-border bg-white px-2 text-sm text-foreground outline-none focus:border-ring";
+const card = "rounded-lg border border-border bg-white p-5";
 
 async function call(url: string, method: string, body?: unknown) {
   const res = await fetch(url, {
@@ -60,41 +60,41 @@ export function SettingsForm({ settings }: { settings: Settings }) {
 
   return (
     <form onSubmit={save} className={`${card} grid grid-cols-2 gap-3 text-sm`}>
-      <h2 className="col-span-2 font-semibold text-zinc-900">Company & invoicing</h2>
+      <h2 className="col-span-2 font-semibold text-foreground">Company & invoicing</h2>
       <label className="flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Company name</span>
+        <span className="font-medium text-foreground/80">Company name</span>
         <input className={inputClass} value={s.companyName} onChange={set("companyName")} />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Currency</span>
+        <span className="font-medium text-foreground/80">Currency</span>
         <input className={inputClass} value={s.currency} onChange={set("currency")} maxLength={3} />
       </label>
       <label className="col-span-2 flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Company address</span>
+        <span className="font-medium text-foreground/80">Company address</span>
         <textarea className={`${inputClass} h-16 py-1.5`} value={s.companyAddress} onChange={set("companyAddress")} />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Invoice prefix</span>
+        <span className="font-medium text-foreground/80">Invoice prefix</span>
         <input className={inputClass} value={s.invoicePrefix} onChange={set("invoicePrefix")} />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Next invoice number</span>
+        <span className="font-medium text-foreground/80">Next invoice number</span>
         <input className={inputClass} value={s.nextInvoiceNumber} onChange={set("nextInvoiceNumber")} />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Default tax rate (%)</span>
+        <span className="font-medium text-foreground/80">Default tax rate (%)</span>
         <input className={inputClass} value={s.defaultTaxRate} onChange={set("defaultTaxRate")} />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Payment terms (days)</span>
+        <span className="font-medium text-foreground/80">Payment terms (days)</span>
         <input className={inputClass} value={s.paymentTermsDays} onChange={set("paymentTermsDays")} />
       </label>
       <label className="col-span-2 flex flex-col gap-1">
-        <span className="font-medium text-zinc-700">Default invoice notes</span>
+        <span className="font-medium text-foreground/80">Default invoice notes</span>
         <textarea className={`${inputClass} h-16 py-1.5`} value={s.invoiceNotes} onChange={set("invoiceNotes")} placeholder="Payment instructions…" />
       </label>
       <div className="col-span-2 flex items-center gap-3">
-        <button type="submit" className="rounded bg-black px-3 py-2 text-xs font-semibold text-white">Save</button>
+        <button type="submit" className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Save</button>
         {status && <span className={`text-xs ${status === "Saved" ? "text-emerald-700" : "text-red-600"}`}>{status}</span>}
       </div>
     </form>
@@ -112,15 +112,15 @@ export function UserRates({
   const router = useRouter();
   return (
     <div className={card}>
-      <h2 className="font-semibold text-zinc-900">Default hourly rates</h2>
-      <p className="mt-1 text-sm text-zinc-500">
+      <h2 className="font-semibold text-foreground">Default hourly rates</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
         Used when a project has no rate of its own. Per-project rates and per-person overrides are set on each project. Amounts in {currency}.
       </p>
       <table className="mt-3 w-full text-sm">
         <tbody>
           {users.map((u) => (
-            <tr key={u.id} className="border-t border-zinc-100">
-              <td className="py-2 text-zinc-800">{u.name}</td>
+            <tr key={u.id} className="border-t border-border transition-colors hover:bg-muted">
+              <td className="py-2 text-foreground">{u.name}</td>
               <td className="py-2">
                 <RateInput
                   initialCents={u.defaultRateCents}
@@ -155,16 +155,16 @@ export function Categories({ categories }: { categories: { id: string; name: str
 
   return (
     <div className={card}>
-      <h2 className="font-semibold text-zinc-900">Expense categories</h2>
+      <h2 className="font-semibold text-foreground">Expense categories</h2>
       <ul className="mt-3 text-sm">
         {categories.map((c) => (
-          <li key={c.id} className="flex items-center justify-between border-t border-zinc-100 py-2">
-            <span className="text-zinc-800">
-              {c.name} <span className="text-xs text-zinc-400">({c.count} expenses)</span>
+          <li key={c.id} className="flex items-center justify-between border-t border-border py-2">
+            <span className="text-foreground">
+              {c.name} <span className="text-xs text-muted-foreground/70">({c.count} expenses)</span>
             </span>
             <span className="flex gap-1">
               <button
-                className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs font-semibold text-zinc-700"
+                className="rounded-md border border-border bg-white px-2 py-1 text-xs font-semibold text-foreground/80 transition-colors hover:bg-secondary"
                 onClick={() => {
                   const next = prompt("Rename category", c.name);
                   if (next && next.trim() !== c.name) run(() => call(`/api/expense-categories/${c.id}`, "PATCH", { name: next }));
@@ -195,7 +195,7 @@ export function Categories({ categories }: { categories: { id: string; name: str
         }}
       >
         <input className={`${inputClass} max-w-xs`} value={name} onChange={(e) => setName(e.target.value)} placeholder="New category" />
-        <button type="submit" className="rounded bg-black px-3 py-2 text-xs font-semibold text-white">Add</button>
+        <button type="submit" className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Add</button>
       </form>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>

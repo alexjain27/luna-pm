@@ -49,7 +49,7 @@ export function TaskTimerButton({
         onClick={toggle}
         disabled={busy}
         className={`w-full rounded px-3 py-2 text-xs font-semibold disabled:opacity-50 ${
-          runningEntryId ? "bg-emerald-600 text-white" : "bg-black text-white"
+          runningEntryId ? "bg-emerald-600 text-white" : "bg-primary text-white"
         }`}
       >
         {runningEntryId ? "Stop timer" : "Start timer"}

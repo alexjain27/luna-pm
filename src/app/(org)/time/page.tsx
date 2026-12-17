@@ -117,27 +117,27 @@ export default async function TimePage({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <UserSelect users={users} value={userId} date={date} view={view} />
-          <div className="flex overflow-hidden rounded-lg border border-zinc-200 bg-white text-xs font-semibold">
-            <Link href={nav(addDays(date, -step))} className="px-3 py-2 text-zinc-600 hover:bg-zinc-50" aria-label="Previous">
+          <div className="flex overflow-hidden rounded-lg border border-border bg-white text-xs font-semibold">
+            <Link href={nav(addDays(date, -step))} className="px-3 py-2 text-muted-foreground hover:bg-muted" aria-label="Previous">
               ←
             </Link>
-            <Link href={nav(today)} className="border-x border-zinc-200 px-3 py-2 text-zinc-600 hover:bg-zinc-50">
+            <Link href={nav(today)} className="border-x border-border px-3 py-2 text-muted-foreground hover:bg-muted">
               Today
             </Link>
-            <Link href={nav(addDays(date, step))} className="px-3 py-2 text-zinc-600 hover:bg-zinc-50" aria-label="Next">
+            <Link href={nav(addDays(date, step))} className="px-3 py-2 text-muted-foreground hover:bg-muted" aria-label="Next">
               →
             </Link>
           </div>
-          <div className="flex overflow-hidden rounded-lg border border-zinc-200 bg-white text-xs font-semibold">
+          <div className="flex overflow-hidden rounded-lg border border-border bg-white text-xs font-semibold">
             <Link
               href={nav(date, "day")}
-              className={`px-3 py-2 ${view === "day" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50"}`}
+              className={`px-3 py-2 ${view === "day" ? "bg-primary text-white" : "text-muted-foreground hover:bg-muted"}`}
             >
               Day
             </Link>
             <Link
               href={nav(date, "week")}
-              className={`px-3 py-2 ${view === "week" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50"}`}
+              className={`px-3 py-2 ${view === "week" ? "bg-primary text-white" : "text-muted-foreground hover:bg-muted"}`}
             >
               Week
             </Link>
@@ -146,24 +146,24 @@ export default async function TimePage({
       </div>
 
       {view === "day" && (
-        <div className="grid grid-cols-8 overflow-hidden rounded-xl border border-zinc-200 bg-white">
+        <div className="grid grid-cols-8 overflow-hidden rounded-lg border border-border bg-white">
           {days.map((d, i) => (
             <Link
               key={d}
               href={nav(d)}
-              className={`border-r border-zinc-200 px-3 py-2 text-center ${
-                d === date ? "bg-zinc-900 text-white" : "hover:bg-zinc-50"
+              className={`border-r border-border px-3 py-2 text-center ${
+                d === date ? "bg-primary text-white" : "hover:bg-muted"
               }`}
             >
-              <div className={`text-xs ${d === date ? "text-zinc-300" : "text-zinc-500"}`}>
+              <div className={`text-xs ${d === date ? "text-muted-foreground/50" : "text-muted-foreground"}`}>
                 {formatDay(d, { weekday: "short" })}
                 {d === today ? " · today" : ""}
               </div>
               <div className="font-mono text-sm tabular-nums">{formatMinutes(dayTotals[i])}</div>
             </Link>
           ))}
-          <div className="bg-zinc-50 px-3 py-2 text-center">
-            <div className="text-xs text-zinc-500">Week</div>
+          <div className="bg-muted px-3 py-2 text-center">
+            <div className="text-xs text-muted-foreground">Week</div>
             <div className="font-mono text-sm font-semibold tabular-nums">{formatMinutes(weekTotal)}</div>
           </div>
         </div>

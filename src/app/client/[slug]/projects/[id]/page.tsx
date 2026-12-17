@@ -227,24 +227,24 @@ export default async function ClientProjectPage({
       {/* Time */}
       {timeEntries.length > 0 && (
         <ExpandableSection title={`Time logged · ${formatHours(totalMinutes)} h`} count={timeEntries.length}>
-          <div className="overflow-hidden rounded-lg border border-zinc-200">
+          <div className="overflow-hidden rounded-lg border border-border">
             <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+              <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-semibold">Date</th>
-                  <th className="px-3 py-2 font-semibold">Task</th>
-                  <th className="px-3 py-2 font-semibold">Notes</th>
-                  <th className="px-3 py-2 font-semibold">By</th>
-                  <th className="px-3 py-2 text-right font-semibold">Hours</th>
+                  <th className="px-3 py-2 font-medium">Date</th>
+                  <th className="px-3 py-2 font-medium">Task</th>
+                  <th className="px-3 py-2 font-medium">Notes</th>
+                  <th className="px-3 py-2 font-medium">By</th>
+                  <th className="px-3 py-2 text-right font-medium">Hours</th>
                 </tr>
               </thead>
               <tbody>
                 {timeEntries.map((e) => (
-                  <tr key={e.id} className="border-t border-zinc-200">
-                    <td className="whitespace-nowrap px-3 py-2 text-zinc-600">{formatDay(e.date)}</td>
-                    <td className="px-3 py-2 text-zinc-900">{e.task?.name ?? "General"}</td>
-                    <td className="px-3 py-2 text-zinc-600">{e.notes}</td>
-                    <td className="px-3 py-2 text-zinc-600">{e.user.name}</td>
+                  <tr key={e.id} className="border-t border-border transition-colors hover:bg-muted">
+                    <td className="whitespace-nowrap px-3 py-2 text-muted-foreground">{formatDay(e.date)}</td>
+                    <td className="px-3 py-2 text-foreground">{e.task?.name ?? "General"}</td>
+                    <td className="px-3 py-2 text-muted-foreground">{e.notes}</td>
+                    <td className="px-3 py-2 text-muted-foreground">{e.user.name}</td>
                     <td className="px-3 py-2 text-right font-mono tabular-nums">{formatHours(e.minutes)}</td>
                   </tr>
                 ))}

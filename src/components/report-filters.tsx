@@ -3,7 +3,7 @@ import Link from "next/link";
 type Option = { id: string; name: string };
 
 const fieldClass =
-  "h-8 rounded-lg border border-zinc-200 bg-white px-2 text-sm text-zinc-900 outline-none focus:border-zinc-400";
+  "h-8 rounded-lg border border-border bg-white px-2 text-sm text-foreground outline-none focus:border-ring";
 
 /** GET form for date-range + entity filters. Works without client JS. */
 export function ReportFilters({
@@ -31,7 +31,7 @@ export function ReportFilters({
     return `${action}?${q}`;
   };
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+    <div className="flex flex-col gap-3 rounded-lg border border-border bg-white p-4">
       <div className="flex flex-wrap gap-1">
         {presets.map((p) => {
           const active = p.from === values.from && p.to === values.to;
@@ -40,7 +40,7 @@ export function ReportFilters({
               key={p.id}
               href={keep(p.from, p.to)}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
-                active ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-100"
+                active ? "bg-primary text-white" : "text-muted-foreground hover:bg-secondary"
               }`}
             >
               {p.label}
@@ -50,7 +50,7 @@ export function ReportFilters({
       </div>
       <form action={action} className="flex flex-wrap items-center gap-2">
         <input type="date" name="from" defaultValue={values.from} className={fieldClass} aria-label="From" />
-        <span className="text-zinc-400">–</span>
+        <span className="text-muted-foreground/70">–</span>
         <input type="date" name="to" defaultValue={values.to} className={fieldClass} aria-label="To" />
         {workspaces && (
           <select name="workspaceId" defaultValue={values.workspaceId ?? ""} className={fieldClass} aria-label="Client">
@@ -83,7 +83,7 @@ export function ReportFilters({
             <option value="nonbillable">Non-billable only</option>
           </select>
         )}
-        <button type="submit" className="rounded bg-black px-3 py-2 text-xs font-semibold text-white">
+        <button type="submit" className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
           Apply
         </button>
       </form>

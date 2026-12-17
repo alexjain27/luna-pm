@@ -51,7 +51,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
           <h1 className="text-2xl font-semibold text-foreground">Invoices</h1>
           <p className="mt-1 text-sm text-muted-foreground">Bill clients for tracked time and expenses.</p>
         </div>
-        <Link href="/invoices/new" className="rounded bg-black px-4 py-2 text-sm font-semibold text-white">
+        <Link href="/invoices/new" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
           + New invoice
         </Link>
       </div>
@@ -81,33 +81,33 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
             </Link>
           ))}
         </div>
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+        <div className="overflow-hidden rounded-lg border border-border bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-zinc-50 text-xs uppercase text-zinc-500">
+            <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th className="px-4 py-2 font-semibold">Number</th>
-                <th className="px-4 py-2 font-semibold">Client</th>
-                <th className="px-4 py-2 font-semibold">Issued</th>
-                <th className="px-4 py-2 font-semibold">Due</th>
-                <th className="px-4 py-2 font-semibold">Status</th>
-                <th className="px-4 py-2 text-right font-semibold">Total</th>
+                <th className="px-4 py-2 font-medium">Number</th>
+                <th className="px-4 py-2 font-medium">Client</th>
+                <th className="px-4 py-2 font-medium">Issued</th>
+                <th className="px-4 py-2 font-medium">Due</th>
+                <th className="px-4 py-2 font-medium">Status</th>
+                <th className="px-4 py-2 text-right font-medium">Total</th>
               </tr>
             </thead>
             <tbody>
               {invoices.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-6 text-zinc-500">No invoices.</td></tr>
+                <tr><td colSpan={6} className="px-4 py-6 text-muted-foreground">No invoices.</td></tr>
               )}
               {invoices.map((inv) => (
-                <tr key={inv.id} className="border-t border-zinc-200 hover:bg-zinc-50">
+                <tr key={inv.id} className="border-t border-border hover:bg-muted">
                   <td className="px-4 py-2">
-                    <Link href={`/invoices/${inv.id}`} className="font-mono font-medium text-zinc-900 hover:underline">
+                    <Link href={`/invoices/${inv.id}`} className="font-mono font-medium text-foreground hover:underline">
                       {inv.number}
                     </Link>
-                    {inv.subject && <div className="text-xs text-zinc-500">{inv.subject}</div>}
+                    {inv.subject && <div className="text-xs text-muted-foreground">{inv.subject}</div>}
                   </td>
-                  <td className="px-4 py-2 text-zinc-700">{inv.workspace.name}</td>
-                  <td className="px-4 py-2 text-zinc-600">{formatDay(inv.issueDate)}</td>
-                  <td className="px-4 py-2 text-zinc-600">{formatDay(inv.dueDate)}</td>
+                  <td className="px-4 py-2 text-foreground/80">{inv.workspace.name}</td>
+                  <td className="px-4 py-2 text-muted-foreground">{formatDay(inv.issueDate)}</td>
+                  <td className="px-4 py-2 text-muted-foreground">{formatDay(inv.dueDate)}</td>
                   <td className="px-4 py-2">
                     <InvoiceStatusBadge status={inv.status} overdue={isOverdue(inv, today)} />
                   </td>

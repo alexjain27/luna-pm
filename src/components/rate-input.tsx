@@ -23,7 +23,7 @@ export function RateInput({ initialCents, onSave }: { initialCents: number | nul
   return (
     <div className="flex items-center gap-2">
       <input
-        className={`h-8 rounded-lg border border-zinc-200 bg-white px-2 text-sm text-zinc-900 outline-none focus:border-zinc-400 w-28 text-right ${state === "error" ? "border-red-400" : ""}`}
+        className={`h-8 rounded-lg border border-border bg-white px-2 text-sm text-foreground outline-none focus:border-ring w-28 text-right ${state === "error" ? "border-red-400" : ""}`}
         value={value}
         placeholder="—"
         onChange={(e) => {
