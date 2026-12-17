@@ -5,16 +5,6 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Seed script is plain CommonJS by convention (see CLAUDE.md).
-  {
-    files: ["prisma/seed.js"],
-    rules: { "@typescript-eslint/no-require-imports": "off" },
-  },
-  // SST's generated config types are loaded with a triple-slash reference.
-  {
-    files: ["sst.config.ts"],
-    rules: { "@typescript-eslint/triple-slash-reference": "off" },
-  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -22,7 +12,18 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".sst/**",
   ]),
+  // Seed script is plain CommonJS by convention.
+  {
+    files: ["prisma/seed.js"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  // SST's generated types are loaded via a triple-slash reference.
+  {
+    files: ["sst.config.ts"],
+    rules: { "@typescript-eslint/triple-slash-reference": "off" },
+  },
 ]);
 
 export default eslintConfig;
