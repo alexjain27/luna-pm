@@ -1,0 +1,44 @@
+name: Deploy dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys of the same stage at once; let a running one finish.
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      # Direct (non-pooled) Neon dev connection string, used only for migrations.
+      # The deployed app reads its own DATABASE_URL from the SST secret.
+      DEV_DIRECT_DATABASE_URL: ${{ secrets.DEV_DIRECT_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx prisma generate
+
+      - name: Apply database migrations to Neon dev
+        if: env.DEV_DIRECT_DATABASE_URL != ''
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ env.DEV_DIRECT_DATABASE_URL }}
+
+      - name: Deploy with SST
+        run: npx sst deploy --stage dev
